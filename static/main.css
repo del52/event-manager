@@ -1,0 +1,142 @@
+:root {
+    --color-primary: darkslategray;
+    --color-secondary: #d0cdcd;
+    --color-background: #f5f8fa;
+    --color-red: #c82333;
+    --color-green: #28a745;
+    --color-text-primary: #333333;
+    --color-text-secondary: #828282;
+    --border-radius: 10px;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: var(--color-text-primary);
+    background-color: var(--color-background);
+}
+
+header {
+    padding: 20px 10%;
+    text-align: center;
+    color: var(--color-background);
+    background-color: var(--color-primary);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.5rem;
+}
+
+nav {
+    margin-top: 10px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+.container {
+    margin: 2rem;
+}
+
+.section {
+    width: 100vw;
+    height: 100vh;
+    margin: 2rem;
+    display: grid;
+    grid-template-columns: 78% 22%;
+    grid-template-rows: 100%;
+}
+
+.user_list {
+    grid-column: 1;
+    grid-row: 1
+}
+
+.search_bar {
+    grid-column: 2;
+    grid-row: 1;
+    margin-left: 1rem;
+}
+
+.section h2 {
+    font-size: 1.8rem;
+    color: darkslategray;
+    border-bottom: 2px solid darkslategray;
+    padding-bottom: 5px;
+    margin-bottom: 20px;
+}
+
+.event {
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 15px;
+    margin-bottom: 15px;
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.event h3 {
+    margin: 0 0 10px;
+    font-size: 1.2rem;
+}
+
+.user {
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 15px;
+    margin-bottom: 15px;
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.user h3 {
+    margin: 0 0 10px;
+    font-size: 1.2rem;
+}
+
+footer {
+    text-align: center;
+    background-color: darkslategray;
+    color: white;
+    padding: 10px 0;
+    position: relative;
+    bottom: 0;
+    width: 100%;
+}
+
+footer p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.btn {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: 10px;
+    border-radius: 5px;
+}
+
+.btn:hover {
+    background-color: #218838;
+}
+
+.btn-danger {
+    background-color: #dc3545;
+}
+
+.btn-danger:hover {
+    background-color: #c82333;
+}

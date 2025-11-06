@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Users Management</title>
+    <link rel="stylesheet" href="/static/main.css">
+</head>
+<body>
+<header>
+    <h1>User Management</h1>
+    <nav>
+        <a href="/">Events</a>
+    </nav>
+</header>
+
+<div class="container">
+    <div class="section">
+        <div class="user_list">
+            <h2>User List</h2>
+            {% for user, type in data %}
+                <div class="user">
+                    <h3>{{ user[0] }} {{ user[1] }}</h3>
+                    <p><strong>role:</strong> {{ type }}</p>
+                    <p><strong>email:</strong> {{ user[3] }}</p>
+                    <p><strong>phone:</strong> {{ user[4] }}</p>
+                    <button class="btn">Edit User</button>
+                    <button class="btn btn-danger">Delete User</button>
+                </div>
+            {% endfor %}
+        </div>
+        <div class="search_bar">
+            <h2 class="title">Search</h2>
+            <form>
+                {% if params["phone"] == None %}
+                    <div class="sidebar-item">
+                        <label for="phone">Phone Number</label>
+                        <input type="text" id="phone" name="phone">
+                    </div>
+                {% else %}
+                    <div class="sidebar-item">
+                        <label for="phone">Phone Number</label>
+                        <input type="text" id="phone" name="phone" value='{{ params["phone"] }}'>
+                    </div>
+                {% endif %}
+                {% if params["email"] == None %}
+                    <div class="sidebar-item">
+                        <label for="email">Email</label>
+                        <input type="text" id="email" name="email">
+                    </div>
+                {% else %}
+                    <div class="sidebar-item">
+                        <label for="email">Email</label>
+                        <input type="text" id="email" name="email" value='{{ params["email"] }}'>
+                    </div>
+                {% endif %}
+                <div class="horizontal">
+                    <button class="apply" type="submit">Apply</button>
+                    <button class="reset" type="reset" onclick="window.location = window.location.pathname">Reset
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Management</title>
+    <link rel="stylesheet" href="/static/main.css">
+</head>
+<body>
+<header>
+    <h1>Event Management</h1>
+    <nav>
+        <a href="/user">User</a>
+    </nav>
+</header>
+
+<div class="container">
+    <div class="section">
+        <div class="user_list">
+            <h2>Event Manager</h2>
+            {% for event_name, start_date, location, description in events %}
+                <div class="event">
+                    <h3>{{ event_name }}</h3>
+                    <p><strong>Date:</strong>{{ start_date }}</p>
+                    <p><strong>Location:</strong>{{ location }}</p>
+                    <p><strong>Description:</strong>{{ description }}</p>
+                    <button class="btn">Edit Event</button>
+                    <button class="btn btn-danger">Delete Event</button>
+                </div>
+            {% endfor %}
+        </div>
+        <div class="search_bar">
+            <h2 class="title">Search</h2>
+            <form>
+                {% if params["name"] == None %}
+                    <div class="sidebar-item">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name">
+                    </div>
+                {% else %}
+                    <div class="sidebar-item">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" value='{{ params["name"] }}'>
+                    </div>
+                {% endif %}
+                {% if params["online"] == None %}
+                    <div class="sidebar-item">
+                        <label for="online">Online</label>
+                        <input type="checkbox" id="online" name="online">
+                    </div>
+                {% else %}
+                    <div class="sidebar-item">
+                        <label for="online">Online</label>
+                        <input type="checkbox" id="online" name="online" value='on'>
+                    </div>
+                {% endif %}
+                <div class="horizontal">
+                    <button class="apply" type="submit">Apply</button>
+                    <button class="reset" type="reset" onclick="window.location = window.location.pathname">Reset
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>
