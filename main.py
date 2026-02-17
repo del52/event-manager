@@ -1,10 +1,14 @@
-from fastapi import FastAPI, Depends, Request
+from fastapi import FastAPI, Depends, Request, Form
 from sqlalchemy.orm import Session
 from fastapi.templating import Jinja2Templates
 from starlette.staticfiles import StaticFiles
+from fastapi.responses import RedirectResponse
+
+from datetime import datetime
+from decimal import Decimal
 
 from typing import Optional, Annotated
-from models import Users, Events, Students, Professors, Admins, UserType, Competitions
+from models import Users, Events, Students, Professors, Admins, UserType, EventType, Competitions
 from db import SessionLocal, engine, Base
 from schemas import UserBase, EventBase, StudentBase, CompetitionBase, ProfessorBase, AdminBase
 
@@ -31,6 +35,7 @@ async def root(request: Request, db: db_dependency,
                name: Optional[str] = None,
                online: Optional[bool] = None):
     query = db.query(
+        Events.event_id,
         Events.event_name,
         Events.start_date,
         Events.location,
@@ -71,6 +76,215 @@ async def user(request: Request, db: db_dependency,
         else:
             user_types.append('Professor')
     return templates.TemplateResponse("users.html", {"request": request, "data": zip(query, user_types), 'params': params})
+
+
+@app.get("/events/new")
+async def new_event_form(request: Request):
+    return templates.TemplateResponse("add_event.html", {"request": request})
+
+
+@app.get("/events/{event_id}/edit")
+async def edit_event_form(request: Request, event_id: str, db: db_dependency):
+    event = db.query(Events).filter(Events.event_id == event_id).first()
+    if not event:
+        return RedirectResponse(url="/", status_code=303)
+    
+    # Convert enum to string for form
+    event_type_str = event.event_type.name if event.event_type else "conference_event"
+    
+    return templates.TemplateResponse("edit_event.html", {
+        "request": request,
+        "event": event,
+        "event_type_str": event_type_str
+    })
+
+
+@app.post("/events/{event_id}/edit")
+async def update_event_via_form(
+    request: Request,
+    event_id: str,
+    db: db_dependency,
+    event_name: str = Form(...),
+    start_date: str = Form(...),
+    end_date: str = Form(...),
+    time_value: str = Form(...),
+    duration_value: str = Form(...),
+    location: str = Form(...),
+    capacity: int = Form(...),
+    online: str | None = Form(None),
+    registration_fee: str = Form(...),
+    event_type: str = Form(...),
+    description: str = Form(...),
+    topic: str | None = Form(None),
+):
+    event = db.query(Events).filter(Events.event_id == event_id).first()
+    if not event:
+        return RedirectResponse(url="/", status_code=303)
+    
+    start_date_obj = datetime.strptime(start_date, "%Y-%m-%d").date()
+    end_date_obj = datetime.strptime(end_date, "%Y-%m-%d").date()
+    time_obj = datetime.strptime(time_value, "%H:%M").time()
+    duration_obj = datetime.strptime(duration_value, "%H:%M").time()
+    online_bool = online is not None
+    fee = Decimal(registration_fee)
+    event_type_enum = EventType[event_type]
+    
+    # Update event fields
+    event.event_name = event_name
+    event.start_date = start_date_obj
+    event.end_date = end_date_obj
+    event.time = time_obj
+    event.duration = duration_obj
+    event.location = location
+    event.capacity = capacity
+    event.online = online_bool
+    event.registration_fee = fee
+    event.event_type = event_type_enum
+    event.description = description
+    event.topic = topic
+    
+    db.commit()
+    db.refresh(event)
+    
+    return RedirectResponse(url="/", status_code=303)
+
+
+@app.post("/events/{event_id}/delete")
+async def delete_event(event_id: str, db: db_dependency):
+    event = db.query(Events).filter(Events.event_id == event_id).first()
+    if event:
+        db.delete(event)
+        db.commit()
+    return RedirectResponse(url="/", status_code=303)
+
+
+@app.post("/events/new")
+async def create_event_via_form(
+    request: Request,
+    db: db_dependency,
+    event_id: str = Form(...),
+    event_name: str = Form(...),
+    start_date: str = Form(...),
+    end_date: str = Form(...),
+    time_value: str = Form(...),
+    duration_value: str = Form(...),
+    location: str = Form(...),
+    capacity: int = Form(...),
+    online: str | None = Form(None),
+    registration_fee: str = Form(...),
+    event_type: str = Form(...),
+    description: str = Form(...),
+    topic: str | None = Form(None),
+):
+    start_date_obj = datetime.strptime(start_date, "%Y-%m-%d").date()
+    end_date_obj = datetime.strptime(end_date, "%Y-%m-%d").date()
+    time_obj = datetime.strptime(time_value, "%H:%M").time()
+    duration_obj = datetime.strptime(duration_value, "%H:%M").time()
+    online_bool = online is not None
+    fee = Decimal(registration_fee)
+
+    event_type_enum = None
+    if isinstance(event_type, str):
+        # expect value like 'conference_event', 'workshop_event', 'competition_event'
+        event_type_enum = EventType[event_type]
+
+    db_event = Events(
+        event_id=event_id,
+        event_name=event_name,
+        start_date=start_date_obj,
+        end_date=end_date_obj,
+        time=time_obj,
+        duration=duration_obj,
+        location=location,
+        capacity=capacity,
+        online=online_bool,
+        registration_fee=fee,
+        event_type=event_type_enum,
+        description=description,
+        topic=topic,
+    )
+    db.add(db_event)
+    db.commit()
+    db.refresh(db_event)
+
+    return RedirectResponse(url="/", status_code=303)
+
+
+@app.get("/users/new")
+async def new_user_form(request: Request):
+    return templates.TemplateResponse("add_user.html", {"request": request})
+
+
+@app.post("/users/new")
+async def create_user_via_form(
+    request: Request,
+    db: db_dependency,
+    user_id: str = Form(...),
+    first_name: str = Form(...),
+    last_name: str = Form(...),
+    email: str = Form(...),
+    phone_number: str = Form(...),
+    province: str = Form(...),
+    password: str = Form(...),
+    user_type: str = Form(...),
+    # student specific
+    student_number: str | None = Form(None),
+    major: str | None = Form(None),
+    university: str | None = Form(None),
+    academic_year: int | None = Form(None),
+    # professor specific
+    specialization: str | None = Form(None),
+    prof_university: str | None = Form(None),
+    number_of_papers: int | None = Form(None),
+    # admin specific
+    organization_name: str | None = Form(None),
+    management_role: str | None = Form(None),
+    access_level: str | None = Form(None),
+):
+    user_type_enum = UserType[user_type]
+
+    db_user = Users(
+        user_id=user_id,
+        first_name=first_name,
+        last_name=last_name,
+        email=email,
+        phone_number=phone_number,
+        province=province,
+        password=password,
+        type=user_type_enum,
+    )
+    db.add(db_user)
+
+    if user_type_enum == UserType.student:
+        db_student = Students(
+            student_id=user_id,
+            student_number=student_number,
+            major=major,
+            university=university,
+            academic_year=academic_year,
+        )
+        db.add(db_student)
+    elif user_type_enum == UserType.professor:
+        db_professor = Professors(
+            professor_id=user_id,
+            specialization=specialization,
+            university=prof_university or university,
+            number_of_papers=number_of_papers,
+        )
+        db.add(db_professor)
+    elif user_type_enum == UserType.admin:
+        db_admin = Admins(
+            admin_id=user_id,
+            organization_name=organization_name,
+            management_role=management_role,
+            access_level=access_level,
+        )
+        db.add(db_admin)
+
+    db.commit()
+    db.refresh(db_user)
+
+    return RedirectResponse(url="/user", status_code=303)
 
 
 @app.get('/event/{event_id}')

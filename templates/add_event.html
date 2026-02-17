@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Event</title>
+    <link rel="stylesheet" href="/static/main.css?v=2.0">
+</head>
+<body>
+<header>
+    <h1>Create New Event</h1>
+    <nav>
+        <a href="/">Events</a>
+        <a href="/user">Users</a>
+    </nav>
+</header>
+
+<div class="container">
+    <div class="section">
+        <div class="search_bar">
+            <h2 class="title">Event Details</h2>
+            <form method="post" action="/events/new">
+                <div class="sidebar-item">
+                    <label for="event_id">Event ID</label>
+                    <input type="text" id="event_id" name="event_id" required>
+                </div>
+                <div class="sidebar-item">
+                    <label for="event_name">Name</label>
+                    <input type="text" id="event_name" name="event_name" required>
+                </div>
+                <div class="sidebar-item">
+                    <label for="start_date">Start Date</label>
+                    <input type="date" id="start_date" name="start_date" required>
+                </div>
+                <div class="sidebar-item">
+                    <label for="end_date">End Date</label>
+                    <input type="date" id="end_date" name="end_date" required>
+                </div>
+                <div class="sidebar-item">
+                    <label for="time_value">Start Time</label>
+                    <input type="time" id="time_value" name="time_value" required>
+                </div>
+                <div class="sidebar-item">
+                    <label for="duration_value">Duration (HH:MM)</label>
+                    <input type="time" id="duration_value" name="duration_value" required>
+                </div>
+                <div class="sidebar-item">
+                    <label for="location">Location</label>
+                    <input type="text" id="location" name="location">
+                </div>
+                <div class="sidebar-item">
+                    <label for="capacity">Capacity</label>
+                    <input type="number" id="capacity" name="capacity" min="1" required>
+                </div>
+                <div class="sidebar-item">
+                    <label for="online">Online</label>
+                    <input type="checkbox" id="online" name="online">
+                </div>
+                <div class="sidebar-item">
+                    <label for="registration_fee">Registration Fee</label>
+                    <input type="number" id="registration_fee" name="registration_fee" step="0.01" min="0" required>
+                </div>
+                <div class="sidebar-item">
+                    <label for="event_type">Event Type</label>
+                    <select id="event_type" name="event_type" required>
+                        <option value="conference_event">Conference</option>
+                        <option value="workshop_event">Workshop</option>
+                        <option value="competition_event">Competition</option>
+                    </select>
+                </div>
+                <div class="sidebar-item">
+                    <label for="topic">Topic</label>
+                    <input type="text" id="topic" name="topic">
+                </div>
+                <div class="sidebar-item">
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description" rows="4" required></textarea>
+                </div>
+
+                <div class="horizontal">
+                    <button class="apply" type="submit">Create Event</button>
+                    <button class="reset" type="button" onclick="window.location='/'">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
+

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Event</title>
+    <link rel="stylesheet" href="/static/main.css?v=2.0">
+</head>
+<body>
+<header>
+    <h1>Edit Event</h1>
+    <nav>
+        <a href="/">Events</a>
+        <a href="/user">Users</a>
+    </nav>
+</header>
+
+<div class="container">
+    <div class="section">
+        <div class="search_bar">
+            <h2 class="title">Event Details</h2>
+            <form method="post" action="/events/{{ event.event_id }}/edit">
+                <div class="sidebar-item">
+                    <label for="event_id">Event ID</label>
+                    <input type="text" id="event_id" name="event_id" value="{{ event.event_id }}" readonly>
+                </div>
+                <div class="sidebar-item">
+                    <label for="event_name">Name</label>
+                    <input type="text" id="event_name" name="event_name" value="{{ event.event_name }}" required>
+                </div>
+                <div class="sidebar-item">
+                    <label for="start_date">Start Date</label>
+                    <input type="date" id="start_date" name="start_date" value="{{ event.start_date }}" required>
+                </div>
+                <div class="sidebar-item">
+                    <label for="end_date">End Date</label>
+                    <input type="date" id="end_date" name="end_date" value="{{ event.end_date }}" required>
+                </div>
+                <div class="sidebar-item">
+                    <label for="time_value">Start Time</label>
+                    <input type="time" id="time_value" name="time_value" value="{{ event.time.strftime('%H:%M') }}" required>
+                </div>
+                <div class="sidebar-item">
+                    <label for="duration_value">Duration (HH:MM)</label>
+                    <input type="time" id="duration_value" name="duration_value" value="{{ event.duration.strftime('%H:%M') }}" required>
+                </div>
+                <div class="sidebar-item">
+                    <label for="location">Location</label>
+                    <input type="text" id="location" name="location" value="{{ event.location or '' }}">
+                </div>
+                <div class="sidebar-item">
+                    <label for="capacity">Capacity</label>
+                    <input type="number" id="capacity" name="capacity" min="1" value="{{ event.capacity }}" required>
+                </div>
+                <div class="sidebar-item">
+                    <label for="online">Online</label>
+                    <input type="checkbox" id="online" name="online" {% if event.online %}checked{% endif %}>
+                </div>
+                <div class="sidebar-item">
+                    <label for="registration_fee">Registration Fee</label>
+                    <input type="number" id="registration_fee" name="registration_fee" step="0.01" min="0" value="{{ event.registration_fee }}" required>
+                </div>
+                <div class="sidebar-item">
+                    <label for="event_type">Event Type</label>
+                    <select id="event_type" name="event_type" required>
+                        <option value="conference_event" {% if event_type_str == 'conference_event' %}selected{% endif %}>Conference</option>
+                        <option value="workshop_event" {% if event_type_str == 'workshop_event' %}selected{% endif %}>Workshop</option>
+                        <option value="competition_event" {% if event_type_str == 'competition_event' %}selected{% endif %}>Competition</option>
+                    </select>
+                </div>
+                <div class="sidebar-item">
+                    <label for="topic">Topic</label>
+                    <input type="text" id="topic" name="topic" value="{{ event.topic or '' }}">
+                </div>
+                <div class="sidebar-item">
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description" rows="4" required>{{ event.description }}</textarea>
+                </div>
+
+                <div class="horizontal">
+                    <button class="apply" type="submit">Update Event</button>
+                    <button class="reset" type="button" onclick="window.location='/'">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

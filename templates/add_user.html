@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add User</title>
+    <link rel="stylesheet" href="/static/main.css?v=2.0">
+</head>
+<body>
+<header>
+    <h1>Create New User</h1>
+    <nav>
+        <a href="/">Events</a>
+        <a href="/user">Users</a>
+    </nav>
+</header>
+
+<div class="container">
+    <div class="section">
+        <div class="search_bar">
+            <h2 class="title">User Details</h2>
+            <form method="post" action="/users/new">
+                <div class="sidebar-item">
+                    <label for="user_id">User ID</label>
+                    <input type="text" id="user_id" name="user_id" required>
+                </div>
+                <div class="sidebar-item">
+                    <label for="first_name">First Name</label>
+                    <input type="text" id="first_name" name="first_name" required>
+                </div>
+                <div class="sidebar-item">
+                    <label for="last_name">Last Name</label>
+                    <input type="text" id="last_name" name="last_name" required>
+                </div>
+                <div class="sidebar-item">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="sidebar-item">
+                    <label for="phone_number">Phone Number</label>
+                    <input type="text" id="phone_number" name="phone_number" required>
+                </div>
+                <div class="sidebar-item">
+                    <label for="province">Province</label>
+                    <input type="text" id="province" name="province" required>
+                </div>
+                <div class="sidebar-item">
+                    <label for="password">Password (8 digits)</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <div class="sidebar-item">
+                    <label for="user_type">User Type</label>
+                    <select id="user_type" name="user_type" required onchange="onUserTypeChange()">
+                        <option value="student">Student</option>
+                        <option value="professor">Professor</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+
+                <div id="student_fields">
+                    <h3>Student Info</h3>
+                    <div class="sidebar-item">
+                        <label for="student_number">Student Number</label>
+                        <input type="text" id="student_number" name="student_number">
+                    </div>
+                    <div class="sidebar-item">
+                        <label for="major">Major</label>
+                        <input type="text" id="major" name="major">
+                    </div>
+                    <div class="sidebar-item">
+                        <label for="university">University</label>
+                        <input type="text" id="university" name="university">
+                    </div>
+                    <div class="sidebar-item">
+                        <label for="academic_year">Academic Year</label>
+                        <input type="number" id="academic_year" name="academic_year" min="1" max="8">
+                    </div>
+                </div>
+
+                <div id="professor_fields" style="display:none;">
+                    <h3>Professor Info</h3>
+                    <div class="sidebar-item">
+                        <label for="specialization">Specialization</label>
+                        <input type="text" id="specialization" name="specialization">
+                    </div>
+                    <div class="sidebar-item">
+                        <label for="prof_university">University</label>
+                        <input type="text" id="prof_university" name="prof_university">
+                    </div>
+                    <div class="sidebar-item">
+                        <label for="number_of_papers">Number of Papers</label>
+                        <input type="number" id="number_of_papers" name="number_of_papers" min="0">
+                    </div>
+                </div>
+
+                <div id="admin_fields" style="display:none;">
+                    <h3>Admin Info</h3>
+                    <div class="sidebar-item">
+                        <label for="organization_name">Organization Name</label>
+                        <input type="text" id="organization_name" name="organization_name">
+                    </div>
+                    <div class="sidebar-item">
+                        <label for="management_role">Management Role</label>
+                        <input type="text" id="management_role" name="management_role">
+                    </div>
+                    <div class="sidebar-item">
+                        <label for="access_level">Access Level</label>
+                        <input type="text" id="access_level" name="access_level">
+                    </div>
+                </div>
+
+                <div class="horizontal">
+                    <button class="apply" type="submit">Create User</button>
+                    <button class="reset" type="button" onclick="window.location='/user'">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    function onUserTypeChange() {
+        const type = document.getElementById('user_type').value;
+        document.getElementById('student_fields').style.display = type === 'student' ? 'block' : 'none';
+        document.getElementById('professor_fields').style.display = type === 'professor' ? 'block' : 'none';
+        document.getElementById('admin_fields').style.display = type === 'admin' ? 'block' : 'none';
+    }
+    // initialize on load
+    onUserTypeChange();
+</script>
+
+</body>
+</html>
+
